@@ -37,6 +37,14 @@ app.get('/v1/locadora/filme', cors(), async function (request, response) {
     response.json(filme);
 });
 
+app.get('/v1/locadora/filme/:id', cors(), async function (request, response) {
+    //Recebe o ID encaminhado via parametro na requisição
+    let idFilme = request.params.id;
+    let filme = await controllerFilme.buscarFilmeId(idFilme);
+    response.status(filme.status_code);
+    response.json(filme);
+});
+
 app.listen(PORT, function () {
     console.log(`API rodando em http://localhost:${PORT}`);
 });

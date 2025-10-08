@@ -52,8 +52,8 @@ const getSelectAllMovies = async function () {
         //Encaminhando o script para o banco de dados
         let result = await prisma.$queryRawUnsafe(sql);
 
-        console.log(result)
-        if (result.length > 0) {
+        //console.log(result)
+        if (Array.isArray(result)) {
             return result;
         } else {
             return false;
@@ -65,8 +65,24 @@ const getSelectAllMovies = async function () {
 };
 
 //Retorna um filme filtrando pelo ID do banco de dados
-const getSelectById = async function (id) {
+const getSelectByIdMovies = async function (id) {
+    try {
+        //Script SQL
+        let sql = `select * from tbl_filme where id=${id}`;
 
+        //Encaminhando o script para o banco de dados
+        let result = await prisma.$queryRawUnsafe(sql);
+
+        //console.log(result)
+        if (Array.isArray(result)) {
+            return result;
+        } else {
+            return false;
+        };
+    } catch (error) {
+        //console.log(error);
+        return false;
+    }
 };
 
 //Insere um filme novo no banco de dados
@@ -85,5 +101,6 @@ const setDeleteMovie = async function (id) {
 };
 
 module.exports = {
-    getSelectAllMovies
+    getSelectAllMovies,
+    getSelectByIdMovies,
 };
